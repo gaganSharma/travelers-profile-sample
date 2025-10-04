@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, Facebook, Instagram, Twitter } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 interface ContactProps {
   initialDestination?: string;
@@ -16,21 +17,51 @@ export default function Contact({ initialDestination }: ContactProps) {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        message: '',
-        budget: '',
-        destinationInterest: '',
-      });
-      setSubmitted(false);
-    }, 3000);
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      // Insert form data into Supabase
+      const { error } = await supabase
+        .from('contact_submissions')
+        .insert([
+          {
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            message: formData.message,
+            budget: formData.budget,
+            destination_interest: formData.destinationInterest,
+            submitted_at: new Date().toISOString(),
+          }
+        ]);
+
+      if (error) throw error;
+
+      setSubmitted(true);
+      // Reset form after successful submission
+      setTimeout(() => {
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          message: '',
+          budget: '',
+          destinationInterest: '',
+        });
+        setSubmitted(false);
+      }, 3000);
+    } catch (err) {
+      console.error('Error submitting form:', err);
+      setError('There was an error submitting your message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -70,6 +101,12 @@ export default function Contact({ initialDestination }: ContactProps) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {error && (
+                    <div className="bg-red-50 border-2 border-red-500 rounded-lg p-4 text-center">
+                      <p className="text-red-700">{error}</p>
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -173,10 +210,17 @@ export default function Contact({ initialDestination }: ContactProps) {
 
                   <button
                     type="submit"
-                    className="w-full bg-sky-600 hover:bg-sky-700 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg flex items-center justify-center"
+                    disabled={isSubmitting}
+                    className={`w-full bg-sky-600 hover:bg-sky-700 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg flex items-center justify-center ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
                   >
-                    <Send className="h-5 w-5 mr-2" />
-                    Send Message
+                    {isSubmitting ? (
+                      <>Processing...</>
+                    ) : (
+                      <>
+                        <Send className="h-5 w-5 mr-2" />
+                        Send Message
+                      </>
+                    )}
                   </button>
 
                   <p className="text-sm text-gray-600 text-center">
