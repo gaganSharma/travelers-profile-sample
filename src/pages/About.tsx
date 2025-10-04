@@ -63,7 +63,7 @@ export default function About({ onNavigate }: AboutProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center mb-4">
             <Globe className="h-12 w-12 mr-4" />
-            <h1 className="text-5xl font-bold">About Wanderlust Travel</h1>
+            <h1 className="text-5xl font-bold">About Wonder Travel Agency</h1>
           </div>
           <p className="text-xl text-sky-100 max-w-3xl">
             Crafting unforgettable journeys since 2010
@@ -77,7 +77,7 @@ export default function About({ onNavigate }: AboutProps) {
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Our Story</h2>
             <div className="space-y-4 text-gray-700 text-lg leading-relaxed">
               <p>
-                Wanderlust Travel was born from a simple belief: travel should be transformative, not transactional. Founded in 2010 by Sarah Mitchell after a life-changing backpacking trip through Southeast Asia, our agency started with a mission to help others experience the world in meaningful ways.
+                Wonder Travel was born from a simple belief: travel should be transformative, not transactional. Founded in 2010 by Sarah Mitchell after a life-changing backpacking trip through Southeast Asia, our agency started with a mission to help others experience the world in meaningful ways.
               </p>
               <p>
                 What began as a small operation run from a coffee shop has grown into a team of passionate travel experts who have collectively visited over 150 countries. But our core philosophy remains unchanged: every traveler deserves a personalized journey that speaks to their unique interests and dreams.

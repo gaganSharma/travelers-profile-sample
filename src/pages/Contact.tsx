@@ -252,7 +252,7 @@ export default function Contact({ initialDestination }: ContactProps) {
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900 mb-1">Email</p>
-                    <p className="text-gray-700">hello@wanderlust.com</p>
+                    <p className="text-gray-700">contact@wondertravelagency.com</p>
                     <p className="text-sm text-gray-600 mt-1">Response within 24 hours</p>
                   </div>
                 </div>

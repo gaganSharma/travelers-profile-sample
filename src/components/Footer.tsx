@@ -12,7 +12,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <Plane className="h-8 w-8 text-sky-500" />
-              <span className="text-xl font-bold text-white">Wanderlust Travel</span>
+              <span className="text-xl font-bold text-white">Wonder Travel Agency</span>
             </div>
             <p className="text-sm">
               Creating unforgettable journeys and authentic travel experiences around the world.
@@ -103,14 +103,14 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
               <li className="flex items-center space-x-2">
                 <Mail className="h-5 w-5 text-sky-500 flex-shrink-0" />
-                <span className="text-sm">hello@wanderlust.com</span>
+                <span className="text-sm">contact@wondertravelagency.com</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-          <p>&copy; {new Date().getFullYear()} Wanderlust Travel. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Wonder Travel Agency. All rights reserved.</p>
         </div>
       </div>
     </footer>

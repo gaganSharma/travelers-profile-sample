@@ -56,7 +56,7 @@ export default function Home({ onNavigate }: HomeProps) {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Choose Wanderlust?</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Choose Wonder Travels?</h2>
             <p className="text-xl text-gray-600">Three reasons thousands of travelers trust us</p>
           </div>
 

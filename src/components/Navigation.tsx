@@ -35,7 +35,7 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
           >
             <Plane className="h-8 w-8 text-sky-600 group-hover:text-sky-700 transition-colors" />
             <span className="text-xl font-bold text-gray-900 group-hover:text-sky-700 transition-colors">
-              Wanderlust Travel
+              Wonder Travel Agency
             </span>
           </div>
 
@@ -44,11 +44,10 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
               <button
                 key={link.path}
                 onClick={() => handleNavigation(link.path)}
-                className={`text-sm font-medium transition-colors ${
-                  currentPage === link.path
+                className={`text-sm font-medium transition-colors ${currentPage === link.path
                     ? 'text-sky-600 border-b-2 border-sky-600'
                     : 'text-gray-700 hover:text-sky-600'
-                }`}
+                  }`}
               >
                 {link.name}
               </button>
@@ -75,11 +74,10 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
               <button
                 key={link.path}
                 onClick={() => handleNavigation(link.path)}
-                className={`block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                  currentPage === link.path
+                className={`block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors ${currentPage === link.path
                     ? 'bg-sky-50 text-sky-600'
                     : 'text-gray-700 hover:bg-gray-50 hover:text-sky-600'
-                }`}
+                  }`}
               >
                 {link.name}
               </button>
